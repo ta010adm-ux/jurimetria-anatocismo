@@ -64,7 +64,7 @@ As métricas são precisão e sensibilidade por categoria, com intervalo de conf
 ## 6. Análise (`5_analisar.py`)
 
 - **Correção pelo erro.** A regra erra de forma desigual: acerta 100% quando diz "lícita", mas só cerca de um terço das vezes quando diz "ilícita". Por isso estimamos a distribuição real com a matriz de confusão do teste: real = Σ (contagem automática × P(real | automático)).
-- **Mínimo de casos.** Câmaras com menos de 30 decisões ficam fora do ranking.
+- **Mínimo de casos.** Câmaras com menos de 30 decisões **distintas** ficam fora do ranking. Julgamentos em lote com a mesma ementa contam uma vez (os primeiros 200 caracteres, sem acentos e em minúsculas, servem de assinatura do texto).
 - **Confusão.** Câmaras de direito imobiliário julgam sobretudo promessas de compra e venda, que têm outra lógica. Elas entrariam no ranking como se fossem "mais rigorosas" sem ser. Por isso a comparação entre câmaras usa **só assuntos bancários**.
 
 ## 7. Modelo preditivo (`6_modelo.py`)

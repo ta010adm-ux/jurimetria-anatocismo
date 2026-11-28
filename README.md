@@ -2,7 +2,7 @@
 
 Estudo reproduzível sobre como o TJSP e o TJCE julgam a **capitalização de juros** em contratos. A base tem **46.564 decisões** de segunda instância. Partimos dos dados abertos da Associação Brasileira de Jurimetria (ABJ) e acrescentamos três etapas: classificação automática, **validação com leitura humana** e um **modelo preditivo** com separação entre treino e teste.
 
-> **Resultado principal.** Em cerca de **92%** das decisões que tomam posição, o tribunal admite a capitalização ou não reconhece a ilegalidade. Em cerca de **3,4%**, ele a afasta ou limita. Esses números já estão corrigidos pelo erro medido na amostra de teste. A câmara julgadora é a variável que mais explica a decisão: mesmo comparando só casos bancários, as taxas vão de 56% a 97%.
+> **Resultado principal.** Em cerca de **92%** das decisões que tomam posição, o tribunal admite a capitalização ou não reconhece a ilegalidade. Em cerca de **3,4%**, ele a afasta ou limita. Esses números já estão corrigidos pelo erro medido na amostra de teste. A câmara julgadora é a variável que mais explica a decisão: mesmo comparando só casos bancários e contando cada texto repetido uma vez, as taxas vão de 55% a 97%.
 
 ## Como rodar
 

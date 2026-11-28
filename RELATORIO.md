@@ -39,17 +39,21 @@ No resultado do recurso, as categorias de dispositivo claro (não provido, parci
 
 A contagem bruta **superestima a ilicitude em mais que o dobro**. A posição ficou estável entre 2015 e 2021, com 92% a 94% de decisões que admitem a capitalização (veja `figuras/tese_por_ano_tjsp.png`).
 
-## 4. Câmaras do TJSP, só em casos bancários (mínimo de 30 decisões)
+## 4. Câmaras do TJSP, só em casos bancários (mínimo de 30 decisões distintas)
+
+**Textos repetidos removidos.** Julgamentos em lote repetem a mesma ementa. Contamos cada texto uma vez por câmara: **22%** das decisões bancárias eram repetidas (na 31ª Câmara, 39%). Com isso, 2 câmaras caíram abaixo do mínimo de 30 e saíram do ranking (21ª e 29ª Extraordinárias).
 
 | Câmaras que mais afastam | Admite | IC 95% | Câmaras que mais admitem | Admite | IC 95% |
 |---|---:|---|---|---:|---|
-| 36ª Dir. Privado (n = 265) | 56% | 50–62% | 23ª Extraord. (n = 36) | 97% | 86–99% |
-| 29ª Extraord. (n = 30) | 57% | 39–73% | 22ª Extraord. (n = 81) | 95% | 88–98% |
-| 31ª Dir. Privado (n = 218) | 64% | 58–70% | 18ª Dir. Privado (n = 1.215) | 93% | 91–94% |
-| 35ª Dir. Privado (n = 172) | 71% | 64–77% | 32ª Dir. Privado (n = 266) | 93% | 89–95% |
-| 19ª Dir. Privado (n = 1.401) | 76% | 74–79% | 25ª Dir. Privado (n = 272) | 92% | 89–95% |
+| 36ª Dir. Privado (n = 189) | 55% | 48–62% | 23ª Extraord. (n = 34) | 97% | 85–99% |
+| 35ª Dir. Privado (n = 147) | 71% | 64–78% | 22ª Extraord. (n = 68) | 96% | 88–98% |
+| 16ª Extraord. (n = 39) | 74% | 59–85% | 32ª Dir. Privado (n = 245) | 92% | 88–95% |
+| 31ª Dir. Privado (n = 132) | 76% | 68–82% | 18ª Dir. Privado (n = 948) | 92% | 90–93% |
+| 19ª Dir. Privado (n = 1.083) | 78% | 75–80% | 25ª Dir. Privado (n = 224) | 92% | 87–95% |
 
-Aqui a taxa usa o rótulo `licita`, que teve 100% de precisão. Como a sensibilidade desse rótulo é de cerca de 52%, o valor absoluto fica subestimado, mas a **ordem** entre as câmaras se mantém. Esta é a base empírica para a skill perfil-julgador: o órgão julgador pesa mais do que qualquer outra variável.
+**O que mudou com a correção.** A 31ª Câmara passou de 64% para 76%: seus casos repetidos eram quase todos de afastamento, e pareciam mais numerosos do que eram. A 36ª continua a que mais afasta. A amplitude entre câmaras ficou em 55% a 97%.
+
+Aqui a taxa usa o rótulo `licita`, que teve 100% de precisão no teste. Como a sensibilidade desse rótulo é de cerca de 52%, o valor absoluto fica subestimado, mas a **ordem** entre as câmaras se mantém. Esta é a base empírica para a skill perfil-julgador: o órgão julgador pesa mais do que qualquer outra variável.
 
 **Confusão evitada.** Sem filtrar o assunto, a 1ª e a 8ª Câmaras pareciam as mais "rigorosas". Na verdade, elas julgam sobretudo promessa de compra e venda (79% e 91% dos casos).
 

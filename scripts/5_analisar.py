@@ -7,7 +7,8 @@ a distribuição real: real_c = soma_k n_auto_k × P(real=c | auto=k).
 
 Cuidados (aula de modelos preditivos / sinal e ruído):
 - taxas acompanhadas de intervalo de confiança de 95% (Wilson);
-- câmaras com menos de N_MINIMO decisões não entram no ranking.
+- câmaras com menos de N_MINIMO decisões DISTINTAS (textos repetidos contam uma vez)
+  não entram no ranking.
 """
 import math
 import matplotlib
@@ -69,14 +70,20 @@ BANCARIOS = r"Banc|C[ée]dula|Cart[ãa]o|Aliena[çc][ãa]o Fiduci|Arrendamento|F
 mix = tese[tese["tribunal"] == "TJSP"].groupby("orgao_julgador")["assunto"].agg(lambda s: s.str.contains(BANCARIOS, regex=True).mean())
 mix.rename("proporcao_bancarios").to_csv(TABELAS / "camaras_tjsp_proporcao_bancarios.csv")
 tese_banc = tese[(tese["tribunal"] == "TJSP") & tese["assunto"].str.contains(BANCARIOS, regex=True, na=False)]
+# n efetivo: julgamentos em lote (mesma ementa) contam uma vez por camara
+n_bruto = tese_banc.groupby("orgao_julgador").size().rename("n_bruto")
+tese_banc = tese_banc.assign(assin=tese_banc["ementa"].str.normalize("NFKD").str.encode("ascii", "ignore").str.decode("ascii")
+                             .str.lower().str.replace(r"\s+", " ", regex=True).str[:200]).drop_duplicates(["orgao_julgador", "assin"])
 cam = tese_banc.groupby("orgao_julgador").agg(
     n=("tese", "size"), licita=("tese", lambda s: (s == "licita").sum())).reset_index()
+cam = cam.join(n_bruto, on="orgao_julgador")
+cam["repetidos_pct"] = 1 - cam["n"] / cam["n_bruto"]
 cam = cam[cam["n"] >= N_MINIMO].copy()
 cam["taxa_licita"] = cam["licita"] / cam["n"]
 cam[["ic95_inf", "ic95_sup"]] = cam.apply(lambda r: pd.Series(wilson(r["licita"], r["n"])), axis=1)
 cam = cam.sort_values("taxa_licita")
 cam.to_csv(TABELAS / "camaras_tjsp_taxa_licita.csv", index=False)
-print(f"\nCâmaras do TJSP com pelo menos {N_MINIMO} decisões em assuntos bancários: {len(cam)}")
+print(f"\nCâmaras do TJSP com pelo menos {N_MINIMO} decisões distintas em assuntos bancários: {len(cam)} (repetidos removidos: {1 - len(tese_banc) / n_bruto.sum():.0%})")
 print(cam.head(5).round(3).to_string(index=False)); print(cam.tail(5).round(3).to_string(index=False))
 
 # resultado dos recursos (apelacoes)
@@ -99,6 +106,6 @@ ax.errorbar(top["taxa_licita"] * 100, y, xerr=[(top["taxa_licita"] - top["ic95_i
             fmt="o", color="#1f6f8b", ecolor="#9bb7c4", capsize=2)
 ax.set_yticks(list(y)); ax.set_yticklabels(top["orgao_julgador"].str.replace("Câmara de Direito Privado", "Câm. Dir. Privado"), fontsize=8)
 ax.set_xlabel("% de decisões que admitem a capitalização (IC 95%)")
-ax.set_title(f"TJSP, só assuntos bancários: 8 câmaras com menor e maior taxa\n(mínimo de {N_MINIMO} decisões)")
+ax.set_title(f"TJSP, só assuntos bancários: 8 câmaras com menor e maior taxa\n(mínimo de {N_MINIMO} decisões distintas)")
 fig.tight_layout(); fig.savefig(FIGURAS / "camaras_tjsp.png", dpi=160)
 print("\nFiguras salvas.")
