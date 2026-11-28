@@ -1,0 +1,11 @@
+{
+  "n_treino": 23548,
+  "n_teste": 7850,
+  "linha_de_base_acuracia": 0.915,
+  "acuracia": 0.64,
+  "precisao_licita": 0.946,
+  "sensibilidade_licita": 0.643,
+  "sensibilidade_ilicita": 0.605,
+  "auc_teste": 0.684,
+  "auc_validacao_cruzada_media": 0.672
+}
