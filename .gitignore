@@ -1,0 +1,7 @@
+# Dados brutos: baixados de novo por scripts/0_baixar_dados.py
+dados/brutos/
+# Bases com o texto integral das ementas (gere localmente)
+dados/processados/*.parquet
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

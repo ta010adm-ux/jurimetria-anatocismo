@@ -1,0 +1,8 @@
+automatica,anulada,misto,nao_conhecido,nao_provido,parcial,provido
+anulada,4,0,0,0,1,0
+indeterminado,0,0,0,4,0,1
+misto,0,5,0,0,0,0
+nao_conhecido,0,0,5,0,0,0
+nao_provido,0,0,0,5,0,0
+parcial,0,0,0,0,5,0
+provido,1,0,1,0,1,2
